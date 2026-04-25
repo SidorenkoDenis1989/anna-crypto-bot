@@ -28,7 +28,7 @@ interface TabPanelProps {
 }
 
 const TabPanel: React.FC<TabPanelProps> = ({ children, value, index }) => (
-  <Box role="tabpanel" hidden={value !== index} mt={3}>
+  <Box role="tabpanel" hidden={value !== index}>
     {value === index && children}
   </Box>
 );

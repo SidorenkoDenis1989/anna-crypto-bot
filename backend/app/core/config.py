@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     exchange_name: str = "binance"
     exchange_api_key: str = ""
     exchange_secret: str = ""
-    exchange_sandbox: bool = True
+    exchange_sandbox: bool = False
 
     # Database
     database_url: str = "sqlite:///./anna_crypto.db"

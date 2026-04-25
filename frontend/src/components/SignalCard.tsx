@@ -17,10 +17,16 @@ interface Props {
   signal: EntrySignal;
 }
 
-const SIGNAL_COLOR: Record<string, "success" | "error" | "default"> = {
+const SIGNAL_CHIP_COLOR: Record<string, "success" | "error" | "default"> = {
   BUY: "success",
   SELL: "error",
   NEUTRAL: "default",
+};
+
+const SIGNAL_PROGRESS_COLOR: Record<string, "success" | "error" | "inherit"> = {
+  BUY: "success",
+  SELL: "error",
+  NEUTRAL: "inherit",
 };
 
 export const SignalCard: React.FC<Props> = ({ signal }) => {
@@ -38,9 +44,9 @@ export const SignalCard: React.FC<Props> = ({ signal }) => {
   return (
     <Card variant="outlined">
       <CardContent>
-        <Box display="flex" justifyContent="space-between" alignItems="center">
+        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <Box>
-            <Typography variant="h6" fontWeight="bold">
+            <Typography variant="h6" sx={{ fontWeight: "bold" }}>
               {signal.symbol}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -49,21 +55,21 @@ export const SignalCard: React.FC<Props> = ({ signal }) => {
           </Box>
           <Chip
             label={signal.signal}
-            color={SIGNAL_COLOR[signal.signal]}
+            color={SIGNAL_CHIP_COLOR[signal.signal]}
             size="medium"
           />
         </Box>
 
-        <Box mt={2}>
+        <Box sx={{ mt: 2 }}>
           <Typography variant="body2" color="text.secondary" gutterBottom>
             Signal Strength
           </Typography>
           <LinearProgress
             variant="determinate"
             value={signal.strength * 100}
-            color={SIGNAL_COLOR[signal.signal] === "default" ? "inherit" : SIGNAL_COLOR[signal.signal]}
+            color={SIGNAL_PROGRESS_COLOR[signal.signal]}
           />
-          <Typography variant="body2" mt={0.5}>
+          <Typography variant="body2" sx={{ mt: 0.5 }}>
             {(signal.strength * 100).toFixed(0)}%
           </Typography>
         </Box>
@@ -73,7 +79,7 @@ export const SignalCard: React.FC<Props> = ({ signal }) => {
         <Typography variant="subtitle2" gutterBottom>
           Indicators
         </Typography>
-        <Box display="grid" gridTemplateColumns="1fr 1fr" gap={1}>
+        <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1 }}>
           {indicators.rsi !== undefined && (
             <Typography variant="body2">RSI: {indicators.rsi}</Typography>
           )}
@@ -105,7 +111,7 @@ export const SignalCard: React.FC<Props> = ({ signal }) => {
                 <ListItem key={i} disableGutters>
                   <ListItemText
                     primary={s}
-                    primaryTypographyProps={{ variant: "body2" }}
+                    slotProps={{ primary: { variant: "body2" } }}
                   />
                 </ListItem>
               ))}

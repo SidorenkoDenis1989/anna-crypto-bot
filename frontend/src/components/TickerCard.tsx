@@ -13,8 +13,8 @@ export const TickerCard: React.FC<Props> = ({ ticker }) => {
   return (
     <Card variant="outlined">
       <CardContent>
-        <Box display="flex" justifyContent="space-between" alignItems="center">
-          <Typography variant="h6" fontWeight="bold">
+        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <Typography variant="h6" sx={{ fontWeight: "bold" }}>
             {ticker.symbol}
           </Typography>
           <Chip
@@ -24,10 +24,10 @@ export const TickerCard: React.FC<Props> = ({ ticker }) => {
             size="small"
           />
         </Box>
-        <Typography variant="h5" mt={1}>
+        <Typography variant="h5" sx={{ mt: 1 }}>
           ${ticker.last.toLocaleString()}
         </Typography>
-        <Box display="flex" gap={2} mt={1}>
+        <Box sx={{ display: "flex", gap: 2, mt: 1 }}>
           <Typography variant="body2" color="text.secondary">
             Bid: ${ticker.bid.toLocaleString()}
           </Typography>
@@ -35,7 +35,7 @@ export const TickerCard: React.FC<Props> = ({ ticker }) => {
             Ask: ${ticker.ask.toLocaleString()}
           </Typography>
         </Box>
-        <Typography variant="body2" color="text.secondary" mt={0.5}>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
           Vol 24h: ${(ticker.volume_24h / 1_000_000).toFixed(2)}M
         </Typography>
       </CardContent>

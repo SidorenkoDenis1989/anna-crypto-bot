@@ -30,7 +30,9 @@ export const AnalysisPanel: React.FC = () => {
       const result = await analyzeSymbol(symbol, timeframe);
       setSignal(result);
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "Analysis failed";
+      const detail =
+        (e as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+      const msg = detail ?? (e instanceof Error ? e.message : "Analysis failed");
       setError(msg);
     } finally {
       setLoading(false);
@@ -39,7 +41,7 @@ export const AnalysisPanel: React.FC = () => {
 
   return (
     <Box>
-      <Box display="flex" gap={2} alignItems="flex-end" flexWrap="wrap" mb={3}>
+      <Box sx={{ display: "flex", gap: 2, alignItems: "flex-end", flexWrap: "wrap", mb: 3 }}>
         <TextField
           label="Symbol"
           value={symbol}
