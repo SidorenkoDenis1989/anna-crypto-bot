@@ -1,0 +1,32 @@
+export const TIMEFRAME = [
+  { value: "1m",  label: "1 minute" },
+  { value: "5m",  label: "5 minutes" },
+  { value: "15m", label: "15 minutes" },
+  { value: "30m", label: "30 minutes" },
+  { value: "1h",  label: "1 hour" },
+  { value: "2h",  label: "2 hours" },
+  { value: "4h",  label: "4 hours" },
+  { value: "6h",  label: "6 hours" },
+  { value: "12h", label: "12 hours" },
+  { value: "1d",  label: "1 day" },
+  { value: "1w",  label: "1 week" },
+  { value: "1M",  label: "1 month" },
+];
+
+export const CURRENCY = [
+  { value: "BTC/USDT",  label: "BTC / USDT" },
+  { value: "ETH/USDT",  label: "ETH / USDT" },
+  { value: "BNB/USDT",  label: "BNB / USDT" },
+  { value: "SOL/USDT",  label: "SOL / USDT" },
+  { value: "XRP/USDT",  label: "XRP / USDT" },
+  { value: "ADA/USDT",  label: "ADA / USDT" },
+  { value: "DOGE/USDT", label: "DOGE / USDT" },
+  { value: "AVAX/USDT", label: "AVAX / USDT" },
+  { value: "DOT/USDT",  label: "DOT / USDT" },
+  { value: "MATIC/USDT",label: "MATIC / USDT" },
+  { value: "LTC/USDT",  label: "LTC / USDT" },
+  { value: "LINK/USDT", label: "LINK / USDT" },
+  { value: "UNI/USDT",  label: "UNI / USDT" },
+  { value: "ATOM/USDT", label: "ATOM / USDT" },
+  { value: "ETC/USDT",  label: "ETC / USDT" },
+];
